@@ -1,4 +1,4 @@
-@import((*) from "../motion-kit.fscss");
+@import((*) from "../motion-kit.fscss")
 
 body {
   font-family: system-ui, sans-serif;
