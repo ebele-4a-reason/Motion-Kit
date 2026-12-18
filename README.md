@@ -11,7 +11,7 @@ It gives you ready-made helpers for entrance animations and hover effects, all c
 
 <p align="center">
   <a href="https://motion-kit-17.vercel.app/">
-    <strong>👉 Live Demo</strong>
+    <strong>Visit Motion Kit</strong>
   </a>
 </p>
 
