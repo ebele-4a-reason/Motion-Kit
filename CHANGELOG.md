@@ -17,3 +17,11 @@ Initial release.
 - `xy-stagger(selector, n:8)` for sequential animation delays.
 - Customizable animation settings using CSS custom properties.
 - Dynamic stagger generation using the `n` parameter.
+
+### Changes in v0.1.1
+
+- Cleaned up and reformatted the entire `motion-kit.fscss` file
+- Improved section headers and visual structure
+- Made comments clearer and more consistent
+- Standardized indentation and spacing
+- No changes to functionality or public API
