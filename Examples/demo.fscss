@@ -1,46 +1,12 @@
-@import((*) from "../motion-kit.fscss")
+@import((*) from "./motion-kit.fscss")
 
-body {
-  font-family: system-ui, sans-serif;
-  background: #0f172a;
-  color: white;
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  align-items: center;
-}
-
-.box {
-  width: 200px;
-  height: 100px;
-  background: #3b82f6;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-}
-
-.cards {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.card {
-  width: 220px;
-  height: 80px;
-  background: #10b981;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-}
-
-/* Apply helpers */
-@xy-fade-in(.box)
-@xy-slide-up(.card)
-@xy-hover-lift(.card)
-@xy-stagger(.card, 4)
+@xy-fade-in(.t-fade)
+@xy-fade-out(.t-fadeout)
+@xy-slide-up(.t-up)
+@xy-slide-down(.t-down)
+@xy-slide-left(.t-left)
+@xy-slide-right(.t-right)
+@xy-scale-in(.t-scale)
+@xy-hover-lift(.t-lift)
+@xy-slide-up(.list > .item)
+@xy-stagger(.list > .item, 4)
