@@ -1,11 +1,12 @@
 {
   "name": "motion-kit",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Lightweight reusable animation helpers for FSCSS",
+  "homepage": "https://motion-kit-17.vercel.app",
   "extension": "fscss",
-  "fscss_version": ">=1.2.4",
+  "fscss_version": ">=1.2.6",
   "engines": {
-    "fscss": ">=1.2.4"
+    "fscss": ">=1.2.6"
   },
   "blocked_methods": [],
   "repository": {
@@ -21,15 +22,25 @@
   "license": "MIT",
   "file": {
     "usage": {
-      "directive": "xy-",
+      "directive": "xy-*",
       "helpers": [
         "xy-motion-root()",
         "xy-fade-in(selector)",
+        "xy-fade-out(selector)",
         "xy-slide-up(selector)",
+        "xy-slide-down(selector)",
+        "xy-slide-left(selector)",
+        "xy-slide-right(selector)",
+        "xy-scale-in(selector)",
         "xy-hover-lift(selector)",
         "xy-stagger(selector, n:8)",
         "xy-fade-in-keyframes()",
-        "xy-slide-up-keyframes()"
+        "xy-fade-out-keyframes()",
+        "xy-slide-up-keyframes()",
+        "xy-slide-down-keyframes()",
+        "xy-slide-left-keyframes()",
+        "xy-slide-right-keyframes()",
+        "xy-scale-in-keyframes()"
       ]
     },
     "modules": [
