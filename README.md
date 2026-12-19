@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/file_00000000f2208210873a978f0c522064.png" alt="Motion Kit logo" width="160">
+  <img src="Assets/file_00000000f2208210873a978f0c522064.png" alt="Motion Kit logo" width="160">
 </p>
 
 # Motion Kit
