@@ -52,17 +52,3 @@ Initial release.
 ### Fixed
 
 - `xy-hover-lift` had no effect on an element that also had `xy-slide-up`, because the finished animation held its last frame and overrode the hover. Entrance animations now release the element when they end.
-
-## [0.1.0] - 2026-12-16
-
-Initial release.
-
-### Added
-
-- `xy-motion-root()` for shared motion settings.
-- `xy-fade-in(selector)` for fade-in animations.
-- `xy-slide-up(selector)` for slide-up animations.
-- `xy-hover-lift(selector)` for hover lift effects.
-- `xy-stagger(selector, n:8)` for sequential animation delays.
-- Customizable animation settings using CSS custom properties.
-- Dynamic stagger generation using the `n` parameter.
