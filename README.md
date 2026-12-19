@@ -25,6 +25,7 @@ Version 0.2.0 · [Documentation](https://motion-kit-17.vercel.app)
   - [xy-scale-in](#xy-scale-in)
   - [xy-hover-lift](#xy-hover-lift)
   - [xy-stagger](#xy-stagger)
+  - [Combining helpers](#combining-helpers)
 - [Customization](#customization)
 - [Accessibility](#accessibility)
 - [What's New in 0.2.0](#whats-new-in-020)
@@ -165,7 +166,13 @@ The cards slide up one after another, and each one lifts when you hover over it.
 
 ## Helper Reference
 
+Every helper takes a CSS selector and is called on its own line, with no semicolon. The examples below show the FSCSS, the HTML it works on, and what you will see.
+
 ### xy-motion-root
+
+Sets up the shared variables that every other helper reads. A wildcard import already does this, so you only call it yourself when you import helpers by name.
+
+**FSCSS**
 
 ```fscss
 :root {
@@ -173,7 +180,7 @@ The cards slide up one after another, and each one lifts when you hover over it.
 }
 ```
 
-Defines the shared settings that every other helper reads:
+**What it defines**
 
 ```css
 :root {
@@ -185,84 +192,265 @@ Defines the shared settings that every other helper reads:
 }
 ```
 
-A wildcard import already does this for you. You only call it yourself when you import helpers by name, and it has to go inside `:root`.
+It has to go inside `:root`. See [Customization](#customization) for how to change the values.
 
 ### xy-fade-in
 
+Makes elements appear gradually when the page loads.
+
+**FSCSS**
+
 ```fscss
-@xy-fade-in(.element)
+@xy-fade-in(.title)
 ```
 
-Fades the selected elements from transparent to fully visible. The element stays hidden until its animation starts, so a delay doesn't make it flash into view first.
+**HTML**
+
+```html
+<h1 class="title">Welcome</h1>
+```
+
+**What you will see:** the heading starts invisible and fades to fully visible. If you give it a delay, it stays hidden until its turn instead of flashing into view first.
+
+**Adjust it**
+
+```css
+.title {
+    --mk-duration: 1s;
+    --mk-delay: 300ms;
+}
+```
 
 ### xy-fade-out
 
+Makes elements disappear gradually and stay hidden.
+
+**FSCSS**
+
 ```fscss
-@xy-fade-out(.element)
+@xy-fade-out(.notice)
 ```
 
-Fades the selected elements from visible to transparent. They stay invisible after the animation ends.
+**HTML**
+
+```html
+<div class="notice">Saved successfully</div>
+```
+
+**What you will see:** the element fades from visible to invisible and stays invisible. The animation starts as soon as the page loads, so there are two common ways to use it.
+
+*Hide an element after a few seconds.* Add a delay. The element stays visible during the delay, then fades out:
+
+```css
+.notice {
+    --mk-delay: 3s;
+}
+```
+
+*Hide an element when something happens.* Apply the helper to a class, then add that class with JavaScript when you want it to fade:
+
+```fscss
+@xy-fade-out(.box.hide)
+```
+
+```js
+document.querySelector(".box").classList.add("hide");
+```
 
 ### xy-slide-up
 
+Fades elements in while they move up from below.
+
+**FSCSS**
+
 ```fscss
-@xy-slide-up(.element)
+@xy-slide-up(.card)
 ```
 
-Fades the selected elements in while moving them up from below. They start `--motion-distance` lower than their final position.
+**HTML**
+
+```html
+<div class="card">Hello</div>
+```
+
+**What you will see:** the card starts a little lower than its final position, invisible, and rises into place while fading in. The distance is `--motion-distance`.
+
+**Adjust it**
+
+```css
+.card {
+    --mk-duration: 800ms;
+    --motion-distance: 3rem;
+}
+```
 
 ### xy-slide-down
 
+Fades elements in while they move down from above. It suits dropdowns, banners and notices that appear at the top.
+
+**FSCSS**
+
 ```fscss
-@xy-slide-down(.element)
+@xy-slide-down(.banner)
 ```
 
-Fades the selected elements in while moving them down from above. They start `--motion-distance` higher than their final position.
+**HTML**
+
+```html
+<div class="banner">New version available</div>
+```
+
+**What you will see:** the banner starts above its final position, invisible, and drops into place while fading in.
 
 ### xy-slide-left
 
+Fades elements in while they move left. They start on the right and travel `--motion-distance` to their final position.
+
+**FSCSS**
+
 ```fscss
-@xy-slide-left(.element)
+@xy-slide-left(.panel)
 ```
 
-Fades the selected elements in while moving them left. They start `--motion-distance` to the right of their final position.
+**HTML**
+
+```html
+<aside class="panel">Details</aside>
+```
+
+**What you will see:** the panel appears from the right and slides leftward into place. It suits side panels and content that enters from the right edge.
 
 ### xy-slide-right
 
+Fades elements in while they move right. They start on the left and travel `--motion-distance` to their final position.
+
+**FSCSS**
+
 ```fscss
-@xy-slide-right(.element)
+@xy-slide-right(.menu)
 ```
 
-Fades the selected elements in while moving them right. They start `--motion-distance` to the left of their final position.
+**HTML**
+
+```html
+<nav class="menu">Menu</nav>
+```
+
+**What you will see:** the menu appears from the left and slides rightward into place. Use it for navigation and anything that enters from the left edge.
 
 ### xy-scale-in
 
+Fades elements in while they grow from a smaller size to full size.
+
+**FSCSS**
+
 ```fscss
-@xy-scale-in(.element)
+@xy-scale-in(.badge)
 ```
 
-Fades the selected elements in while they grow from a smaller size to full size. The starting size is set by `--motion-scale`, where `0.92` means 92 percent.
+**HTML**
+
+```html
+<span class="badge">New</span>
+```
+
+**What you will see:** the badge starts slightly smaller and invisible, then grows to full size while fading in. It suits badges, buttons, modals and images.
+
+**Adjust it**
+
+```css
+.badge {
+    --motion-scale: 0.5;
+}
+```
+
+A smaller number means the element starts smaller, so the effect is stronger. The default is `0.92`.
 
 ### xy-hover-lift
 
+Raises an element slightly when the pointer is over it.
+
+**FSCSS**
+
 ```fscss
-@xy-hover-lift(.element)
+@xy-hover-lift(.card)
 ```
 
-Raises the element by half of `--motion-distance` when the pointer is over it, and lowers it again smoothly when the pointer leaves. To change how far it lifts, set `--mk-lift` on the element. A negative value moves it up. It works on the same element as an entrance animation such as `xy-slide-up`.
+**HTML**
+
+```html
+<div class="card">Hover over me</div>
+```
+
+**What you will see:** the card rises by half of `--motion-distance` while the pointer is over it, and settles back smoothly when the pointer leaves. On a touch screen it lifts while you press it.
+
+**Adjust it**
+
+```css
+.card {
+    --mk-lift: -1rem;
+}
+```
+
+A negative number moves the element up. A larger number lifts it higher. It works on the same element as an entrance animation, so you can give a card both `xy-slide-up` and `xy-hover-lift`.
 
 ### xy-stagger
 
+Makes a group of elements start one after another instead of all at once.
+
+**FSCSS**
+
 ```fscss
+@xy-slide-up(.items > .card)
 @xy-stagger(.items > .card, 4)
 ```
 
-Gives each child a longer animation delay than the one before it. The second argument is how many child positions to generate, and it defaults to `8` if you leave it out. This is the only helper that takes a second argument.
+**HTML**
 
-- The first child waits one `--motion-stagger-delay`, the second waits two, and so on.
-- Stagger only sets delays. Use it together with an animation helper on the same selector, such as `xy-slide-up` or `xy-fade-in`.
-- Delays follow each element's position among its siblings. Put the elements you want to stagger inside their own container.
+```html
+<div class="items">
+    <div class="card">Card 1</div>
+    <div class="card">Card 2</div>
+    <div class="card">Card 3</div>
+    <div class="card">Card 4</div>
+</div>
+```
 
+**What you will see:** the first card slides up after one stagger step, the second after two, and so on.
+
+- The `4` is how many child positions to generate. It defaults to `8` if you leave it out.
+- Stagger only sets delays. Always pair it with an animation helper on the same selector, such as `xy-slide-up` or `xy-fade-in`. Without one, nothing visible happens.
+- Delays follow each element's position among its siblings, so keep the staggered elements together in their own container.
+
+**Adjust it**
+
+```css
+.items {
+    --mk-stagger-delay: 200ms;
+}
+```
+
+### Combining helpers
+
+Helpers work together when you apply them to the same selector. This gives cards that slide in one by one and lift on hover:
+
+```fscss
+@xy-slide-up(.items > .card)
+@xy-stagger(.items > .card, 4)
+@xy-hover-lift(.items > .card)
+```
+
+And this fades a title in after a short pause:
+
+```fscss
+@xy-fade-in(.title)
+```
+
+```css
+.title {
+    --mk-delay: 500ms;
+}
+```
 ## Customization
 
 You never need to edit `motion-kit.fscss`. Change the variables in your own file, after the import, and your values take priority.
