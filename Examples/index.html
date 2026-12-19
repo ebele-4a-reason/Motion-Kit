@@ -1,21 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Motion Kit Test</title>
-  <link rel="stylesheet" href="compiled.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion Kit 0.2.0 Test</title>
+    <link rel="stylesheet" href="temp.css">
+    <style>
+        body { font-family: sans-serif; background: #0f172a; color: white; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+        div { background: #1678e8; padding: 14px; border-radius: 10px; }
+        .list { display: flex; flex-direction: column; gap: 8px; background: none; padding: 0; }
+        .item { background: #10b981; }
+        .t-slow { --mk-duration: 1500ms; }
+    </style>
 </head>
 <body>
-  <h1>Motion Kit Test</h1>
-
-  <div class="box">Fade In Box</div>
-
-  <div class="cards">
-    <div class="card">Card 1</div>
-    <div class="card">Card 2</div>
-    <div class="card">Card 3</div>
-    <div class="card">Card 4</div>
-  </div>
+    <div class="t-fade">fade-in</div>
+    <div class="t-fadeout">fade-out (disappears)</div>
+    <div class="t-up">slide-up</div>
+    <div class="t-down">slide-down</div>
+    <div class="t-left">slide-left</div>
+    <div class="t-right">slide-right</div>
+    <div class="t-scale">scale-in</div>
+    <div class="t-lift">hover-lift (hover or tap me)</div>
+    <div class="t-up t-slow">slide-up, slowed to 1500ms</div>
+    <div class="list">
+        <div class="item">stagger 1</div>
+        <div class="item">stagger 2</div>
+        <div class="item">stagger 3</div>
+        <div class="item">stagger 4</div>
+    </div>
 </body>
 </html>
