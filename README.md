@@ -149,7 +149,7 @@ The reduced motion rule is not a helper, so it is only included when you import 
 
 The screenshot below shows Motion Kit running in a browser.
 
-![Motion Kit demo](assets/Screenshot_20261215-233620.jpg)
+![Motion Kit demo](Assets/Screenshot_20261215-233620.jpg)
 
 The FSCSS behind it:
 
