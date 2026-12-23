@@ -4,9 +4,9 @@
 
 # Motion Kit
 
-Motion Kit is a reusable animation library for [FSCSS](https://fscss.onrender.com). It gives you ready-made helpers for entrance animations, exit animations and hover effects, all customizable through CSS variables, so you never have to rewrite the same keyframes in a new project.
+Motion Kit is a reusable animation library for [FSCSS](https://fscss.onrender.com). It gives you ready-made helpers for entrance animations, exit animations, hover effects and scroll-driven effects, all customizable through CSS variables, so you never have to rewrite the same keyframes in a new project.
 
-Version 0.2.0 · [Documentation](https://motion-kit-17.vercel.app)
+Version 0.5.0 · [Documentation](https://motion-kit-17.vercel.app)
 
 ## Contents
 
@@ -25,10 +25,12 @@ Version 0.2.0 · [Documentation](https://motion-kit-17.vercel.app)
   - [xy-scale-in](#xy-scale-in)
   - [xy-hover-lift](#xy-hover-lift)
   - [xy-stagger](#xy-stagger)
+  - [xy-view-reveal](#xy-view-reveal)
+  - [xy-scroll-progress](#xy-scroll-progress)
   - [Combining helpers](#combining-helpers)
 - [Customization](#customization)
 - [Accessibility](#accessibility)
-- [What's New in 0.2.0](#whats-new-in-020)
+- [Version History](#version-history)
 - [Troubleshooting](#troubleshooting)
 - [Contributing](#contributing)
 - [Author](#author)
@@ -36,8 +38,8 @@ Version 0.2.0 · [Documentation](https://motion-kit-17.vercel.app)
 
 ## Features
 
-- Ten reusable helpers for fades, slides, scaling, hover effects and staggered delays.
-- Duration, easing, delay, distance and stagger delay are controlled with CSS custom properties, for the whole site or for a single element.
+- Twelve reusable helpers for fades, slides, scaling, hover effects, staggered delays and scroll-driven effects.
+- Duration, easing, delay, distance, stagger delay and scroll range are controlled with CSS custom properties, for the whole site or for a single element.
 - Respects the visitor's reduced motion setting.
 - Import everything at once, or only the helpers you need.
 - Compiles to plain CSS, with no JavaScript at runtime.
@@ -55,11 +57,14 @@ Version 0.2.0 · [Documentation](https://motion-kit-17.vercel.app)
 | `xy-scale-in(selector)` | Fades in while growing from a smaller size. |
 | `xy-hover-lift(selector)` | Lifts the selected elements slightly on hover. |
 | `xy-stagger(selector, n:8)` | Delays each child's animation a little more than the one before it. |
+| `xy-view-reveal(selector)` | Plays an animation as the element scrolls into view. |
+| `xy-scroll-progress(selector)` | Grows a progress bar as the page scrolls. |
 
 ## Requirements
 
 - FSCSS 1.2.6 or later. Motion Kit has been tested with version 1.2.6.
 - The `fscss` command-line tool to compile your files. You can install it with `npm install -g fscss`.
+- For `xy-view-reveal` and `xy-scroll-progress`, a browser that supports scroll-driven animations. In browsers that don't, the effect is simply skipped and your content is shown normally.
 
 ## Getting Started
 
@@ -143,7 +148,9 @@ To bring in only some helpers, import them by name. You then have to register th
 
 Every animation helper has a matching `-keyframes` helper, for example `xy-fade-in` and `xy-fade-in-keyframes`. Import and call both. `xy-hover-lift` and `xy-stagger` don't need keyframes.
 
-The reduced motion rule is not a helper, so it is only included when you import everything with `(*)`. See [Accessibility](#accessibility).
+`xy-view-reveal` uses the keyframes of whichever animation you choose, so import and call that animation's `-keyframes` helper too. `xy-scroll-progress` needs `xy-scroll-progress-keyframes`.
+
+The global reduced motion rule is not a helper, so it is only included when you import everything with `(*)`. See [Accessibility](#accessibility).
 
 ## Example
 
@@ -189,6 +196,7 @@ Sets up the shared variables that every other helper reads. A wildcard import al
     --motion-distance: 1.25rem;
     --motion-stagger-delay: 80ms;
     --motion-scale: 0.92;
+    --motion-view-range: entry 0% cover 30%;
 }
 ```
 
@@ -430,27 +438,96 @@ Makes a group of elements start one after another instead of all at once.
 }
 ```
 
-### Combining helpers
+### xy-view-reveal
 
-Helpers work together when you apply them to the same selector. This gives cards that slide in one by one and lift on hover:
+Plays an animation as an element scrolls into view. The animation follows the scrollbar instead of running on a timer, so it moves as fast or as slowly as the visitor scrolls, and plays backwards if they scroll back up.
+
+**FSCSS**
 
 ```fscss
-@xy-slide-up(.items > .card)
-@xy-stagger(.items > .card, 4)
-@xy-hover-lift(.items > .card)
+@xy-view-reveal(.card)
 ```
 
-And this fades a title in after a short pause:
+**HTML**
+
+```html
+<div class="card">Hello</div>
+```
+
+**What you will see:** as the card scrolls into the viewport, it animates using `motion-kit-slide-up` by default. In browsers that don't support scroll-driven animations, the card simply appears normally.
+
+**Choose a different animation**
+
+Pass any existing `motion-kit-*` keyframe name as the second argument:
 
 ```fscss
-@xy-fade-in(.title)
+@xy-view-reveal(.card, motion-kit-fade-in)
+@xy-view-reveal(.badge, motion-kit-scale-in)
+@xy-view-reveal(.panel, motion-kit-slide-left)
+```
+
+If you use `motion-kit-fade-out`, set `--mk-view-fill: both` on the element so it stays hidden after the scroll range finishes:
+
+```fscss
+@xy-view-reveal(.exit-card, motion-kit-fade-out)
 ```
 
 ```css
-.title {
-    --mk-delay: 500ms;
+.exit-card {
+    --mk-view-fill: both;
 }
 ```
+
+**Adjust it**
+
+```css
+.card {
+    --mk-view-range: entry 0% cover 60%;
+    --mk-easing: ease-out;
+}
+```
+
+### xy-scroll-progress
+
+Grows a progress bar horizontally from left to right as the page scrolls.
+
+**FSCSS**
+
+```fscss
+@xy-scroll-progress(.progress-bar)
+```
+
+**HTML**
+
+```html
+<div class="progress-bar"></div>
+```
+
+**What you will see:** the element scales from `scaleX(0)` to `scaleX(1)` along the page scroll. The helper only handles the animation, so style the bar's position, height and colour in your own CSS:
+
+```css
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #111;
+    z-index: 1000;
+}
+```
+
+Pass `inline` as the second argument if you want it to track horizontal scrolling instead of the default `block` (vertical) scrolling:
+
+```fscss
+@xy-scroll-progress(.progress-bar, inline)
+```
+
+### Combining helpers
+
+- Entrance helpers (`xy-fade-in`, `xy-slide-up`, `xy-scale-in`, and the rest) work well together with `xy-hover-lift` and `xy-stagger` on the same selector.
+- Don't combine `xy-view-reveal` with a time-based helper like `xy-slide-up` on the same selector—both set `animation` and will conflict with each other.
+
 ## Customization
 
 You never need to edit `motion-kit.fscss`. Change the variables in your own file, after the import, and your values take priority.
@@ -466,6 +543,7 @@ You never need to edit `motion-kit.fscss`. Change the variables in your own file
     --motion-distance: 2rem;
     --motion-stagger-delay: 120ms;
     --motion-scale: 0.8;
+    --motion-view-range: entry 0% cover 50%;
 }
 ```
 
@@ -476,6 +554,7 @@ You never need to edit `motion-kit.fscss`. Change the variables in your own file
 | `--motion-distance` | `1.25rem` | How far the slide helpers move, and the base for hover lift. |
 | `--motion-stagger-delay` | `80ms` | The gap between stagger steps. |
 | `--motion-scale` | `0.92` | The starting size for `xy-scale-in`. |
+| `--motion-view-range` | `entry 0% cover 30%` | Where on the screen `xy-view-reveal` starts and ends. |
 
 If you write plain CSS instead, put the same `:root` block in a stylesheet that loads after the compiled Motion Kit CSS.
 
@@ -492,6 +571,7 @@ Set these on an element, or on its container, to change only that element:
 
 .card {
     --mk-lift: -1rem;
+    --mk-view-range: entry 0% cover 60%;
 }
 
 .items {
@@ -501,31 +581,30 @@ Set these on an element, or on its container, to change only that element:
 
 | Variable | Used by | What it controls |
 | --- | --- | --- |
-| `--mk-duration` | All animation helpers and `xy-hover-lift` | Overrides the duration for this element. |
-| `--mk-easing` | The same helpers | Overrides the easing curve. |
-| `--mk-delay` | All animation helpers | Makes the animation wait before it starts. |
+| `--mk-duration` | All time-based animation helpers and `xy-hover-lift` | Overrides the duration for this element. |
+| `--mk-easing` | The same helpers, and `xy-view-reveal` | Overrides the easing curve. |
+| `--mk-delay` | All time-based animation helpers | Makes the animation wait before it starts. |
 | `--mk-lift` | `xy-hover-lift` | How far the element lifts on hover. |
 | `--mk-stagger-delay` | `xy-stagger` | The gap between stagger steps. |
+| `--mk-view-range` | `xy-view-reveal` | Where this element's scroll animation starts and ends. |
+| `--mk-view-fill` | `xy-view-reveal` | Set to `both` for animations that end hidden, such as fade-out. |
 
 Custom properties are inherited by children, so setting `--mk-stagger-delay` on `.items` applies to every card inside it.
 
 ## Accessibility
 
-Motion Kit includes a rule for visitors who ask their device to reduce motion. When the setting is on, animations and transitions finish almost instantly, and elements simply appear in their final state.
+Motion Kit respects visitors who ask their device to reduce motion.
 
-This rule is included when you import everything with `@import((*) from motion-kit)`. If you import helpers by name, it is not included, so add your own reduced motion rule.
+- **Time-based animations and hover effects.** When the setting is on, they finish almost instantly, and elements simply appear in their final state. This rule is included when you import everything with `@import((*) from motion-kit)`. If you import helpers by name, it is not included, so add your own reduced motion rule.
+- **`xy-view-reveal`.** Scroll-driven animations ignore durations, so this helper has its own rule. With reduced motion on, the element simply appears, with no scroll animation. This rule is built into the helper, so it also applies when you import by name.
+- **`xy-scroll-progress`.** With reduced motion on, the bar stays empty, so it is not visible. This is also built into the helper.
 
-## What's New in 0.2.0
+## Version History
 
-- Five new helpers: `xy-fade-out`, `xy-slide-down`, `xy-slide-left`, `xy-slide-right` and `xy-scale-in`.
-- Per-element customization with `--mk-duration`, `--mk-easing`, `--mk-delay`, `--mk-lift` and `--mk-stagger-delay`.
-- A reduced motion rule.
-- A new shared variable, `--motion-scale`.
-- New default timing: 400ms, with a softer easing curve and a slightly longer slide distance.
-- Entrance animations no longer override hover effects, so `xy-hover-lift` works on the same element as `xy-slide-up`.
-- Helpers now take only a selector. `xy-stagger` also takes a count. To change timing, use the variables above.
+- **0.5.0** — Added `xy-view-reveal` (`animation-timeline: view()`) and `xy-scroll-progress` (`animation-timeline: scroll()`), plus `--motion-view-range`, `--mk-view-range`, `--mk-view-fill`, scoped reduced-motion guards for scroll timelines, and updated `package.json` / XFCMD metadata.
+- **0.2.0** — Core FSCSS animation helpers (`xy-motion-root`, fades, directional slides, `xy-scale-in`, `xy-hover-lift`, `xy-stagger`), `:root` and per-element CSS custom properties, wildcard and selective imports, and XFCMD snippet support.
 
-See the [changelog](CHANGELOG.md) for the full history.
+See the [changelog](CHANGELOG.md) for full release notes.
 
 ## Troubleshooting
 
@@ -544,6 +623,15 @@ If you import a downloaded file, use a quoted path such as `from "./motion-kit.f
 **Passing a duration or easing as an argument doesn't work.**
 Helpers take only a selector. Set `--mk-duration` or `--mk-easing` on the element instead.
 
+**The scroll progress bar only shows at the top of the page.**
+The bar is not fixed to the screen. The helper only animates the bar, so add `position: fixed; top: 0; left: 0; width: 100%;` to its CSS, along with a height and a colour.
+
+**`xy-view-reveal` does nothing.**
+Check that you didn't also apply a time-based helper such as `xy-slide-up` to the same selector. Also check that the browser supports scroll-driven animations. If you import by name, make sure you imported and called the keyframes helper for the animation you chose.
+
+**An element revealed with `motion-kit-fade-out` snaps back to visible.**
+Add `--mk-view-fill: both` to the element, so it stays hidden after the animation range ends.
+
 ## Contributing
 
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started.
@@ -557,3 +645,4 @@ Developed by [Ebele](https://github.com/ebele-4a-reason).
 ## License
 
 Released under the MIT License.
+ 
