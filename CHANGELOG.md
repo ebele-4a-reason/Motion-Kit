@@ -52,3 +52,18 @@ Initial release.
 ### Fixed
 
 - `xy-hover-lift` had no effect on an element that also had `xy-slide-up`, because the finished animation held its last frame and overrode the hover. Entrance animations now release the element when they end.
+
+## [0.5.0] - 2026-12-23
+
+### Added
+- **`xy-view-reveal`** helper using native CSS `animation-timeline: view()` to scrub `motion-kit-*` keyframe animations as elements scroll into view.
+- **`xy-scroll-progress`** helper and `motion-kit-progress-x` keyframes using native CSS `animation-timeline: scroll()` for scroll progress indicators (supporting `block` and `inline` axes).
+- Shared `--motion-view-range` custom property (defaulting to `entry 0% cover 30%`) on `:root`.
+- Per-element `--mk-view-range` and `--mk-view-fill` overrides (`backwards` by default for entrance animations; `both` for exit animations such as `motion-kit-fade-out`).
+- Scoped `prefers-reduced-motion: reduce` guards for scroll-driven helpers, including disabling reveals and collapsing `xy-scroll-progress` to `scaleX(0)`.
+
+### Changed
+- Updated `package.json` version to `0.5.0`, description, keywords, and helper/keyframe lists.
+- Updated XFCMD snippets (`./xfcmds/enable.xfcmd`) for `0.5.0`, including `xy-view-reveal` and `xy-scroll-progress`.
+- Expanded `README.md` with scroll-driven helper documentation, customization tokens, accessibility notes, troubleshooting, and version history.
+
