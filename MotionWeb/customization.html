@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="kit.css">
+
+  <title>Customization | Motion Kit</title>
+</head>
+
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <main class="documentation-page" id="customization">
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="site-brand">
+        <img class="motion" src="motion.png" alt="Motion Kit">
+        <span class="kit">Motion Kit</span>
+        <span class="version">v0.5.0</span>
+      </div>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navigation-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Navigation Drawer -->
+    <aside
+      class="navigation-drawer"
+      id="navigation-drawer"
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        class="close-menu"
+        aria-label="Close navigation"
+      ></button>
+
+      <nav aria-label="Main navigation" class="site-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="helpers.html">Helpers</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="customization.html" aria-current="page">Customization</a></li>
+          <li><a href="about.html">About</a></li>
+          <li>
+            <a
+              href="https://github.com/ebele-4a-reason/Motion-Kit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Visit on GitHub</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Customization Content -->
+    <section class="documentation-content" id="customization-content">
+
+      <p class="section-label">DOCUMENTATION / CUSTOMIZATION</p>
+
+      <h1>Customizing Motion Kit</h1>
+
+      <p>
+        Tune Motion Kit v0.5.0 globally through CSS custom
+        properties or per element without maintaining
+        separate stylesheets.
+      </p>
+
+      <!-- Global Settings -->
+      <section id="global-settings">
+        <h2>1. Global Motion Defaults</h2>
+
+        <p>
+          Override defaults on <code>:root</code> after
+          calling <code>@xy-motion-root()</code> in your
+          compiled stylesheet.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>CSS</span>
+            <button type="button" class="copy-code">Copy Code</button>
+          </div>
+
+          <pre><code class="language-css">:root {
+  --motion-duration: 450ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-distance: 1.5rem;
+  --motion-stagger-delay: 90ms;
+  --motion-scale: 0.94;
+  --motion-view-range: entry 0% cover 35%;
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Per-Element Overrides -->
+      <section id="per-element">
+        <h2>2. Per-Element Overrides</h2>
+
+        <p>
+          Target individual components or containers with
+          <code>--mk-*</code> custom properties for fine-grained
+          timing and scroll ranges.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>CSS</span>
+            <button type="button" class="copy-code">Copy Code</button>
+          </div>
+
+          <pre><code class="language-css">.feature-card {
+  --mk-duration: 500ms;
+  --mk-delay: 120ms;
+  --mk-lift: -6px;
+  --mk-view-range: entry 10% cover 40%;
+  --mk-view-fill: both;
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Scroll Progress Styling -->
+      <section id="progress-styling">
+        <h2>3. Scroll Progress Bar</h2>
+
+        <p>
+          Because <code>@xy-scroll-progress</code> drives
+          the animation, your stylesheet controls placement,
+          height, and color.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>CSS</span>
+            <button type="button" class="copy-code">Copy Code</button>
+          </div>
+
+          <pre><code class="language-css">.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 100;
+  background: var(--color-accent, #45b6fc);
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Next Steps -->
+      <section id="next-steps">
+        <h2>About Motion Kit</h2>
+
+        <p>
+          Read the project background and accessibility
+          notes on the About page.
+        </p>
+
+        <a href="about.html">Go to About</a>
+      </section>
+
+    </section>
+
+  </main>
+    <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="motion.png" alt="Motion Kit">
+      <p>Motion Kit documentation</p>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="installation.html">Installation</a>
+      <a href="helpers.html">Helpers</a>
+      <a href="examples.html">Examples</a>
+      <a href="customization.html">Customization</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <p class="footer-credit">Built for FSCSS</p>
+    <p class="footer-version">v0.5.0</p>
+  </footer>
+
+
+  <script src="web.js" defer></script>
+</body>
+</html>

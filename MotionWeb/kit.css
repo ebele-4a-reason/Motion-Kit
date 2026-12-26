@@ -1,0 +1,1399 @@
+/* ==========================================
+MOTION KIT DOCUMENTATION WEBSITE
+Stylesheet source: kit.fscss (FSCSS 1.2.6)
+Compile with: fscss kit.fscss kit.css
+========================================== */
+/* ==========================================
+1. FONTS
+Must come first, and must end with a
+semicolon, so the browser accepts it.
+========================================== */
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+/* ==========================================
+2. MOTION KIT
+========================================== */
+/* ==============================================
+MOTION KIT
+Version: 0.5.0
+Developer: Ebele
+GitHub | ebele-4a-reason
+=============================================*/
+/* ==============================================
+MOTION ROOT
+Shared settings used by all helpers
+============================================== */
+
+:root {
+--motion-duration: 400ms;
+--motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+--motion-distance: 1.25rem;
+--motion-stagger-delay: 80ms;
+--motion-scale: 0.92;
+--motion-view-range: entry 0% cover 30%;
+}
+/* ==============================================
+FADE IN
+Fades elements from invisible to visible
+============================================== */
+
+@keyframes motion-kit-fade-in {
+from { opacity: 0; }
+to   { opacity: 1; }
+}
+
+/* ==============================================
+SLIDE UP
+Fades in while sliding upward
+============================================== */
+
+@keyframes motion-kit-slide-up {
+from {
+opacity: 0;
+transform: translateY(var(--motion-distance));
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* ==============================================
+SLIDE DOWN
+Fades in while sliding downward
+============================================== */
+
+@keyframes motion-kit-slide-down {
+from {
+opacity: 0;
+transform: translateY(calc(var(--motion-distance) * -1));
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* ==============================================
+SLIDE LEFT
+Fades in while sliding from right to left
+============================================== */
+
+@keyframes motion-kit-slide-left {
+from {
+opacity: 0;
+transform: translateX(var(--motion-distance));
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+
+/* ==============================================
+SLIDE RIGHT
+Fades in while sliding from left to right
+============================================== */
+
+@keyframes motion-kit-slide-right {
+from {
+opacity: 0;
+transform: translateX(calc(var(--motion-distance) * -1));
+}
+to {
+opacity: 1;
+transform: translateX(0);
+}
+}
+
+/* ==============================================
+SCALE IN
+Fades in while scaling up from a smaller size
+============================================== */
+
+@keyframes motion-kit-scale-in {
+from {
+opacity: 0;
+transform: scale(var(--motion-scale));
+}
+to {
+opacity: 1;
+transform: scale(1);
+}
+}
+
+/* ==============================================
+FADE OUT
+Fades elements from visible to invisible and
+keeps them hidden (uses fill mode "both")
+============================================== */
+
+@keyframes motion-kit-fade-out {
+from { opacity: 1; }
+to   { opacity: 0; }
+}
+
+/* ==============================================
+HOVER LIFT
+Slightly lifts the element on hover
+============================================== */
+
+/* ==============================================
+STAGGER
+Adds sequential animation delays to children.
+Use it together with an animation helper on
+the same selector.
+============================================== */
+
+/* ==============================================
+VIEW REVEAL
+Plays an existing keyframes animation as the
+element scrolls into view. Pass the name of the
+keyframes as the second argument. Not used
+together with the time-based helpers above on
+the same selector.
+============================================== */
+
+/* ==============================================
+SCROLL PROGRESS
+Grows an indicator bar along the page as the
+visitor scrolls. Style the bar yourself (fixed
+position, height and colour).
+============================================== */
+
+@keyframes motion-kit-progress-x {
+from { transform: scaleX(0); }
+to   { transform: scaleX(1); }
+}
+
+/* ==============================================
+REDUCED MOTION
+Respects the visitor's reduced motion setting
+============================================== */
+@media (prefers-reduced-motion: reduce) {
+*,
+*::before,
+*::after {
+animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important;
+transition-duration: 0.01ms !important;
+}
+}
+/* ==========================================
+3. DESIGN TOKENS
+========================================== */
+/* Glow and edge colours (build-time tokens) */
+:root{--glow-hero: rgba(22, 120, 232, 0.12);}
+:root{--glow-stage: rgba(22, 120, 232, 0.13);}
+:root{--glow-card: rgba(22, 120, 232, 0.15);}
+:root{--edge-soft: rgba(28, 45, 73, 0.8);}
+:root{--edge-accent: rgba(69, 182, 252, 0.35);}
+:root{--edge-accent-strong: rgba(69, 182, 252, 0.5);}
+:root{--tint-hover: rgba(22, 120, 232, 0.14);}
+/* Palette, fonts and sizes (run-time variables,
+because the HTML also uses them, for example
+var(--color-accent) in index.html) */
+:root {
+color-scheme: dark;
+--color-background: #020610;
+--color-surface: #070F1F;
+--color-panel: #09162B;
+--color-primary: #1678E8;
+--color-accent: #45B6FC;
+--color-text: #F5F8FF;
+--color-muted: #A7B7D0;
+--color-border: #1C2D49;
+--font-main: "Manrope", Arial, sans-serif;
+--font-code: "JetBrains Mono", monospace;
+--content-width: 1120px;
+--reading-width: 860px;
+--radius-small: 8px;
+--radius-medium: 14px;
+--radius-large: 20px;
+--transition-fast: 180ms ease;
+--transition-normal: 260ms ease;
+}
+/* ==========================================
+4. REUSABLE DEFINITIONS
+========================================== */
+/* The standard panel: border, corners and surface colour */
+
+/* The soft blue glow when a panel is hovered */
+
+/* Small mono labels above headings */
+
+/* ==========================================
+5. BASE
+========================================== */
+* {
+box-sizing: border-box;
+}
+html {
+scroll-behavior: smooth;
+scroll-padding-top: 100px;
+}
+body {
+min-width: 320px;
+margin: 0;
+background: var(--color-background);
+color: var(--color-text);
+font-family: var(--font-main);
+font-size: 16px;
+line-height: 1.7;
+-webkit-font-smoothing: antialiased;
+}
+body,
+button,
+a {
+-webkit-tap-highlight-color: transparent;
+}
+button,
+input,
+textarea,
+select {
+font: inherit;
+}
+button {
+color: inherit;
+}
+a {
+color: var(--color-accent);
+text-decoration: none;
+transition: color var(--transition-fast);
+}
+a:hover {
+color: var(--color-text);
+}
+img {
+display: block;
+max-width: 100%;
+}
+p {
+margin: 0 0 18px;
+color: var(--color-muted);
+}
+h1,
+h2,
+h3,
+h4 {
+margin: 0;
+color: var(--color-text);
+font-weight: 700;
+line-height: 1.2;
+}
+h1 {
+font-size: clamp(2.2rem, 6vw, 4.2rem);
+letter-spacing: -0.045em;
+}
+h2 {
+font-size: clamp(1.55rem, 3vw, 2.2rem);
+letter-spacing: -0.025em;
+}
+h3 {
+font-size: 1.08rem;
+}
+ul,
+ol {
+padding-left: 24px;
+color: var(--color-muted);
+}
+li {
+margin: 8px 0;
+}
+code,
+pre {
+font-family: var(--font-code);
+}
+code {
+color: var(--color-accent);
+font-size: 0.9em;
+}
+::selection {
+background: rgba(69, 182, 252, 0.28);
+color: var(--color-text);
+}
+:focus-visible {
+outline: 2px solid var(--color-accent);
+outline-offset: 4px;
+}
+
+.section-label {
+margin-bottom: 12px;
+color: var(--color-accent);
+font-family: var(--font-code);
+font-size: 0.76rem;
+font-weight: 600;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+
+.hero-label {
+margin-bottom: 12px;
+color: var(--color-accent);
+font-family: var(--font-code);
+font-size: 0.76rem;
+font-weight: 600;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+
+/* ==========================================
+6. PAGE LAYOUT
+========================================== */
+.home-page,
+.documentation-page {
+width: 100%;
+min-height: 100vh;
+overflow: clip;
+}
+/* One shared width for every block on the page */
+.site-header,
+.hero,
+.preview,
+.get-started,
+.documentation-content,
+.site-footer {
+width: min(calc(100% - 48px), var(--content-width));
+margin-right: auto;
+margin-left: auto;
+}
+.documentation-content {
+max-width: var(--reading-width);
+padding-top: 100px;
+padding-bottom: 72px;
+}
+.documentation-content > h1 {
+margin: 10px 0 22px;
+}
+.documentation-content > p:not(.section-label) {
+max-width: 760px;
+}
+.documentation-content > section {
+margin-top: 54px;
+scroll-margin-top: 30px;
+}
+.documentation-content section h2 {
+margin-bottom: 16px;
+}
+.documentation-content section h3 {
+margin: 26px 0 12px;
+}
+.documentation-content section p {
+max-width: 780px;
+}
+/* Links at the end of a section, for example "Go to Customization" */
+.documentation-content section > a {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 44px;
+margin-top: 10px;
+padding: 10px 18px;
+border: 1px solid var(--color-border);
+border-radius: var(--radius-small);
+background: var(--color-panel);
+font-weight: 700;
+transition:
+background var(--transition-fast),
+border-color var(--transition-fast);
+}
+.documentation-content section > a:hover {
+border-color: var(--color-primary);
+background: rgba(22, 120, 232, 0.14);
+}
+/* The list of helper links on the Helpers page */
+#helper-overview nav {
+margin-top: 22px;
+padding: 14px;
+}
+#helper-overview nav ul {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+gap: 4px;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+#helper-overview nav li {
+margin: 0;
+}
+#helper-overview nav a {
+display: block;
+padding: 8px 11px;
+border-radius: 7px;
+color: var(--color-muted);
+}
+#helper-overview nav a:hover {
+background: rgba(22, 120, 232, 0.13);
+color: var(--color-accent);
+}
+
+#helper-overview nav {
+border: 1px solid var(--color-border);
+border-radius: var(--radius-medium);
+background: var(--color-surface);
+}
+
+/* ==========================================
+7. HEADER, MENU AND NAVIGATION DRAWER
+========================================== */
+.site-header {
+position: relative;
+z-index: 1002;
+display: flex;
+align-items: center;
+justify-content: space-between;
+min-height: 82px;
+border-bottom: 1px solid rgba(28, 45, 73, 0.7);
+}
+.site-brand {
+display: flex;
+align-items: center;
+gap: 12px;
+min-width: 0;
+}
+.site-brand img {
+width: 42px; height: 42px;
+object-fit: contain;
+}
+.site-brand .kit {
+color: var(--color-text);
+font-size: 1.05rem;
+font-weight: 800;
+letter-spacing: -0.03em;
+}
+.site-brand .version {
+display: inline-flex;
+align-items: center;
+min-height: 25px;
+padding: 2px 9px;
+border: 1px solid var(--color-border);
+border-radius: 999px;
+background: var(--color-panel);
+color: var(--color-muted);
+font-family: var(--font-code);
+font-size: 0.68rem;
+white-space: nowrap;
+}
+.menu-toggle {
+display: inline-flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 5px;
+width: 46px; height: 46px;
+padding: 0;
+border: 1px solid var(--color-border);
+border-radius: 10px;
+background: var(--color-panel);
+cursor: pointer;
+transition:
+background var(--transition-fast),
+border-color var(--transition-fast);
+}
+.menu-toggle:hover {
+border-color: var(--color-primary);
+background: rgba(22, 120, 232, 0.14);
+}
+.menu-toggle > span {
+display: block;
+width: 19px;
+height: 2px;
+border-radius: 2px;
+background: var(--color-text);
+}
+.navigation-drawer {
+position: fixed;
+z-index: 1001;
+top: 0;
+left: 0;
+display: flex;
+flex-direction: column;
+width: min(320px, 86vw);
+height: 100vh;
+height: 100dvh;
+padding: 28px 22px;
+overflow-y: auto;
+border-right: 1px solid var(--color-border);
+background: var(--color-surface);
+box-shadow: 24px 0 70px rgba(0, 0, 0, 0.35);
+transform: translateX(-105%);
+visibility: hidden;
+pointer-events: none;
+transition:
+transform var(--transition-normal),
+visibility var(--transition-normal);
+}
+/* web.js adds .is-open to open the drawer */
+.navigation-drawer.is-open {
+transform: translateX(0);
+visibility: visible;
+pointer-events: auto;
+}
+.close-menu {
+position: relative;
+align-self: flex-end;
+flex: 0 0 auto;
+width: 42px; height: 42px;
+margin-bottom: 28px;
+border: 1px solid var(--color-border);
+border-radius: 10px;
+background: var(--color-panel);
+cursor: pointer;
+}
+.close-menu::before,
+.close-menu::after {
+position: absolute;
+top: 19px;
+left: 11px;
+width: 18px;
+height: 2px;
+border-radius: 2px;
+background: var(--color-text);
+content: "";
+}
+.close-menu::before {
+transform: rotate(45deg);
+}
+.close-menu::after {
+transform: rotate(-45deg);
+}
+.close-menu:hover {
+border-color: var(--color-primary);
+background: rgba(22, 120, 232, 0.14);
+}
+.site-navigation {
+width: 100%;
+}
+.site-navigation ul {
+display: flex;
+flex-direction: column;
+gap: 5px;
+margin: 0;
+padding: 0;
+list-style: none;
+}
+.site-navigation li {
+margin: 0;
+}
+.site-navigation a {
+display: flex;
+align-items: center;
+min-height: 46px;
+padding: 10px 13px;
+border: 1px solid transparent;
+border-radius: var(--radius-small);
+color: var(--color-muted);
+font-size: 0.94rem;
+font-weight: 600;
+transition:
+color var(--transition-fast),
+background var(--transition-fast),
+border-color var(--transition-fast);
+}
+.site-navigation a:hover,
+.site-navigation a.active,
+.site-navigation a[aria-current="page"] {
+border-color: rgba(69, 182, 252, 0.2);
+background: rgba(22, 120, 232, 0.13);
+color: var(--color-accent);
+}
+/* ==========================================
+8. SCROLL PROGRESS BAR
+Motion Kit animates the bar. Its position,
+size and colour are set here. The position
+must be fixed, or the bar scrolls away.
+========================================== */
+.scroll-progress {
+position: fixed;
+z-index: 1100;
+top: 0;
+left: 0;
+width: 100%;
+height: 3px;
+background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+pointer-events: none;
+}
+/* ==========================================
+9. HOME PAGE
+========================================== */
+.hero {
+position: relative;
+padding-top: clamp(100px, 15vw, 170px);
+padding-bottom: 120px;
+}
+/* The soft blue glow behind the hero text */
+.hero::before {
+position: absolute;
+z-index: -1;
+top: 55px;
+left: 18%;
+width: min(520px, 75vw);
+height: 420px;
+border-radius: 50%;
+background: rgba(22, 120, 232, 0.12);
+filter: blur(110px);
+content: "";
+pointer-events: none;
+}
+.hero-label {
+margin-bottom: 20px;
+}
+.hero-title {
+max-width: 850px;
+font-size: clamp(2.8rem, 8vw, 5.7rem);
+line-height: 1.08;
+}
+.hero-title .head {
+display: block;
+color: var(--color-accent);
+}
+.hero-description {
+max-width: 650px;
+margin-top: 24px;
+font-size: clamp(1rem, 2vw, 1.12rem);
+}
+.hero-actions {
+display: flex;
+flex-wrap: wrap;
+gap: 13px;
+margin-top: 32px;
+}
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 48px;
+padding: 11px 20px;
+border: 1px solid transparent;
+border-radius: 9px;
+font-size: 0.92rem;
+font-weight: 800;
+}
+.btn-primary {
+border-color: var(--color-primary);
+background: var(--color-primary);
+color: #FFFFFF;
+}
+.btn-primary:hover {
+background: #0F68CF;
+color: #FFFFFF;
+}
+.btn-secondary {
+border-color: var(--color-border);
+background: var(--color-panel);
+color: var(--color-text);
+}
+.btn-secondary:hover {
+border-color: var(--color-accent);
+color: var(--color-accent);
+}
+.preview,
+.get-started {
+padding-top: 72px;
+padding-bottom: 88px;
+border-top: 1px solid var(--color-border);
+}
+.section-heading {
+max-width: 720px;
+margin-bottom: 34px;
+}
+.section-heading .section-label {
+margin-bottom: 10px;
+}
+.section-heading h2 {
+margin-bottom: 13px;
+}
+.section-heading p:last-child {
+margin-bottom: 0;
+}
+.preview-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 20px;
+}
+.preview-card {
+min-width: 0;
+padding: 18px;
+}
+
+.preview-card {
+border: 1px solid var(--color-border);
+border-radius: var(--radius-medium);
+background: var(--color-surface);
+}
+
+.preview-card:hover {
+border-color: rgba(69, 182, 252, 0.5);
+box-shadow: 0 12px 28px rgba(22, 120, 232, 0.15);
+}
+
+.preview-demo {
+display: flex;
+align-items: center;
+justify-content: center;
+min-height: 150px;
+padding: 20px;
+overflow: hidden;
+border: 1px solid rgba(28, 45, 73, 0.8);
+border-radius: 10px;
+background:
+radial-gradient(circle at 50% 0%, rgba(22, 120, 232, 0.13), transparent 70%),
+var(--color-background);
+}
+.demo-element {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 46px;
+padding: 10px 18px;
+border: 1px solid rgba(69, 182, 252, 0.35);
+border-radius: 9px;
+background: var(--color-panel);
+color: var(--color-accent);
+font-weight: 700;
+}
+.hover-demo:hover {
+border-color: var(--color-accent);
+box-shadow: 0 12px 28px rgba(22, 120, 232, 0.15);
+}
+.stagger-list {
+gap: 12px;
+}
+.stagger-item {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 42px; height: 42px;
+border: 1px solid rgba(69, 182, 252, 0.35);
+border-radius: 9px;
+background: var(--color-panel);
+color: var(--color-accent);
+font-family: var(--font-code);
+font-size: 0.82rem;
+}
+.preview-info {
+padding: 18px 2px 12px;
+}
+.preview-info h3 {
+margin-bottom: 7px;
+}
+.preview-info p {
+margin-bottom: 0;
+font-size: 0.92rem;
+}
+.getting-started-content {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 18px;
+padding: 26px;
+}
+
+.getting-started-content {
+border: 1px solid var(--color-border);
+border-radius: var(--radius-medium);
+background: var(--color-surface);
+}
+
+.getting-started-content p {
+margin: 0;
+color: var(--color-text);
+font-weight: 600;
+}
+.getting-started-content .btn {
+flex: 0 0 auto;
+}
+/* ==========================================
+10. CODE BLOCKS
+========================================== */
+.code-block,
+.code-example {
+min-width: 0;
+margin: 14px 0 22px;
+overflow: hidden;
+border: 1px solid var(--color-border);
+border-radius: var(--radius-medium);
+background: #050B17;
+}
+.code-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+min-height: 48px;
+padding: 8px 13px;
+border-bottom: 1px solid var(--color-border);
+background: var(--color-panel);
+}
+.code-header > span {
+color: var(--color-muted);
+font-family: var(--font-code);
+font-size: 0.74rem;
+font-weight: 500;
+}
+.copy-code {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 34px;
+padding: 6px 12px;
+border: 1px solid var(--color-border);
+border-radius: 7px;
+background: #0D1D35;
+color: var(--color-text);
+font-size: 0.76rem;
+font-weight: 700;
+cursor: pointer;
+transition:
+color var(--transition-fast),
+border-color var(--transition-fast),
+background var(--transition-fast);
+}
+.copy-code:hover {
+border-color: var(--color-accent);
+background: rgba(22, 120, 232, 0.18);
+color: var(--color-accent);
+}
+/* web.js adds these after copying */
+.copy-code.copy-success {
+border-color: #238B68;
+background: rgba(35, 139, 104, 0.14);
+color: #70D9B1;
+}
+.copy-code.copy-error {
+border-color: #B94B5B;
+background: rgba(185, 75, 91, 0.14);
+color: #FF9AA7;
+}
+.code-block pre,
+.code-example pre {
+max-width: 100%;
+margin: 0;
+padding: 20px;
+overflow-x: auto;
+color: #D9E7FA;
+font-size: 0.82rem;
+line-height: 1.8;
+tab-size: 4;
+white-space: pre;
+scrollbar-color: var(--color-border) transparent;
+}
+.code-block pre code,
+.code-example pre code {
+color: inherit;
+font-family: inherit;
+font-size: inherit;
+overflow-wrap: normal;
+}
+.language-fscss {
+color: #9ED8FF;
+}
+.language-html {
+color: #B8C9FF;
+}
+.language-css {
+color: #B9E4C9;
+}
+.language-bash {
+color: #E9D49A;
+}
+/* ==========================================
+11. FOOTER AND BACK TO TOP
+========================================== */
+.site-footer {
+display: grid;
+grid-template-columns: 1fr auto;
+align-items: center;
+gap: 20px 32px;
+padding-top: 30px;
+padding-bottom: 32px;
+border-top: 1px solid var(--color-border);
+}
+.footer-brand {
+display: flex;
+align-items: center;
+gap: 13px;
+}
+.footer-brand img {
+width: 36px; height: 36px;
+object-fit: contain;
+}
+.footer-brand p {
+margin: 0;
+font-size: 0.84rem;
+}
+.footer-links {
+display: flex;
+flex-wrap: wrap;
+justify-content: flex-end;
+gap: 10px 18px;
+}
+.footer-links a {
+color: var(--color-muted);
+font-size: 0.82rem;
+font-weight: 600;
+}
+.footer-links a:hover {
+color: var(--color-accent);
+}
+.footer-credit,
+.footer-version {
+margin: 0;
+font-size: 0.76rem;
+}
+.footer-version {
+text-align: right;
+font-family: var(--font-code);
+}
+.back-to-top {
+position: fixed;
+z-index: 1000;
+right: 20px;
+bottom: 20px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 46px; height: 46px;
+padding: 0;
+border: 1px solid var(--color-border);
+border-radius: 50%;
+background: var(--color-panel);
+color: var(--color-accent);
+font-size: 1.45rem;
+font-weight: 700;
+line-height: 1;
+cursor: pointer;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+transition:
+border-color var(--transition-fast),
+background var(--transition-fast);
+}
+.back-to-top:hover {
+border-color: var(--color-accent);
+background: rgba(22, 120, 232, 0.2);
+}
+.back-to-top[hidden] {
+display: none !important;
+}
+/* ==========================================
+12. MOTION
+Everything animated on this website comes
+from Motion Kit. No animation is written
+by hand here.
+========================================== */
+/* --- Scroll progress: the page bar and the demo bar --- */
+
+@supports (animation-timeline: scroll()) {
+.scroll-progress {
+transform-origin: left center;
+animation-name: motion-kit-progress-x;
+animation-timing-function: linear;
+animation-fill-mode: both;
+animation-timeline: scroll(root block);
+}
+@media (prefers-reduced-motion: reduce) {
+.scroll-progress {
+animation: none;
+transform: scaleX(0);
+}
+}
+}
+
+@supports (animation-timeline: scroll()) {
+.scroll-progress-demo {
+transform-origin: left center;
+animation-name: motion-kit-progress-x;
+animation-timing-function: linear;
+animation-fill-mode: both;
+animation-timeline: scroll(root block);
+}
+@media (prefers-reduced-motion: reduce) {
+.scroll-progress-demo {
+animation: none;
+transform: scaleX(0);
+}
+}
+}
+
+/* --- On page load: the hero, then the page introductions --- */
+
+.hero > * {
+animation: motion-kit-slide-up
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease))
+var(--mk-delay, 0s)
+backwards;
+}
+.hero > *:nth-child(1) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 1);
+}
+
+.hero > *:nth-child(2) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 2);
+}
+
+.hero > *:nth-child(3) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 3);
+}
+
+.hero > *:nth-child(4) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 4);
+}
+
+.documentation-content > .section-label {
+animation: motion-kit-slide-up
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease))
+var(--mk-delay, 0s)
+backwards;
+}
+
+.documentation-content > h1 {
+animation: motion-kit-slide-up
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease))
+var(--mk-delay, 0s)
+backwards;
+}
+
+.documentation-content > h1 {
+--mk-delay: 80ms;
+}
+/* --- On scroll: reveal as each block enters the screen --- */
+
+@supports (animation-timeline: view()) {
+.section-heading {
+animation-name: motion-kit-slide-up;
+animation-timing-function: var(--mk-easing, var(--motion-ease, ease-out));
+animation-fill-mode: var(--mk-view-fill, backwards);
+animation-timeline: view();
+animation-range: var(--mk-view-range, var(--motion-view-range, entry 0% cover 30%));
+}
+@media (prefers-reduced-motion: reduce) {
+.section-heading {
+animation: none;
+}
+}
+}
+
+@supports (animation-timeline: view()) {
+.preview-card {
+animation-name: motion-kit-slide-up;
+animation-timing-function: var(--mk-easing, var(--motion-ease, ease-out));
+animation-fill-mode: var(--mk-view-fill, backwards);
+animation-timeline: view();
+animation-range: var(--mk-view-range, var(--motion-view-range, entry 0% cover 30%));
+}
+@media (prefers-reduced-motion: reduce) {
+.preview-card {
+animation: none;
+}
+}
+}
+
+@supports (animation-timeline: view()) {
+.getting-started-content {
+animation-name: motion-kit-slide-up;
+animation-timing-function: var(--mk-easing, var(--motion-ease, ease-out));
+animation-fill-mode: var(--mk-view-fill, backwards);
+animation-timeline: view();
+animation-range: var(--mk-view-range, var(--motion-view-range, entry 0% cover 30%));
+}
+@media (prefers-reduced-motion: reduce) {
+.getting-started-content {
+animation: none;
+}
+}
+}
+
+@supports (animation-timeline: view()) {
+.documentation-content > section > h2 {
+animation-name: motion-kit-slide-up;
+animation-timing-function: var(--mk-easing, var(--motion-ease, ease-out));
+animation-fill-mode: var(--mk-view-fill, backwards);
+animation-timeline: view();
+animation-range: var(--mk-view-range, var(--motion-view-range, entry 0% cover 30%));
+}
+@media (prefers-reduced-motion: reduce) {
+.documentation-content > section > h2 {
+animation: none;
+}
+}
+}
+
+@supports (animation-timeline: view()) {
+.documentation-content .code-block {
+animation-name: motion-kit-slide-up;
+animation-timing-function: var(--mk-easing, var(--motion-ease, ease-out));
+animation-fill-mode: var(--mk-view-fill, backwards);
+animation-timeline: view();
+animation-range: var(--mk-view-range, var(--motion-view-range, entry 0% cover 30%));
+}
+@media (prefers-reduced-motion: reduce) {
+.documentation-content .code-block {
+animation: none;
+}
+}
+}
+
+@supports (animation-timeline: view()) {
+#helper-overview nav {
+animation-name: motion-kit-slide-up;
+animation-timing-function: var(--mk-easing, var(--motion-ease, ease-out));
+animation-fill-mode: var(--mk-view-fill, backwards);
+animation-timeline: view();
+animation-range: var(--mk-view-range, var(--motion-view-range, entry 0% cover 30%));
+}
+@media (prefers-reduced-motion: reduce) {
+#helper-overview nav {
+animation: none;
+}
+}
+}
+
+/* --- Hover lift --- */
+
+.btn {
+transition: transform
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease));
+}
+.btn:hover {
+transform: translateY(var(--mk-lift, calc(var(--motion-distance) * -0.5)));
+}
+
+.preview-card {
+transition: transform
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease));
+}
+.preview-card:hover {
+transform: translateY(var(--mk-lift, calc(var(--motion-distance) * -0.5)));
+}
+
+.hover-demo {
+transition: transform
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease));
+}
+.hover-demo:hover {
+transform: translateY(var(--mk-lift, calc(var(--motion-distance) * -0.5)));
+}
+
+.btn {
+--mk-lift: -2px;
+--mk-duration: 180ms;
+}
+.preview-card {
+--mk-lift: -3px;
+}
+.hover-demo {
+--mk-lift: -6px;
+cursor: pointer;
+}
+/* The lift helper sets the transition for movement only.
+These lines add the colour and glow changes back in. */
+.btn {
+transition:
+transform 180ms var(--motion-ease),
+background var(--transition-fast),
+border-color var(--transition-fast),
+color var(--transition-fast);
+}
+.preview-card {
+transition:
+transform var(--transition-fast),
+border-color var(--transition-fast),
+box-shadow var(--transition-normal);
+}
+.hover-demo {
+transition:
+transform var(--transition-normal),
+border-color var(--transition-normal),
+box-shadow var(--transition-normal);
+}
+/* --- The live demos on the Home page: Motion Kit helpers on a loop --- */
+
+.fade-demo {
+animation: motion-kit-fade-in
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease))
+var(--mk-delay, 0s)
+backwards;
+}
+
+.slide-demo {
+animation: motion-kit-slide-up
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease))
+var(--mk-delay, 0s)
+backwards;
+}
+
+.stagger-list > .stagger-item {
+animation: motion-kit-fade-in
+var(--mk-duration, var(--motion-duration))
+var(--mk-easing, var(--motion-ease))
+var(--mk-delay, 0s)
+backwards;
+}
+.stagger-list > .stagger-item:nth-child(1) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 1);
+}
+
+.stagger-list > .stagger-item:nth-child(2) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 2);
+}
+
+.stagger-list > .stagger-item:nth-child(3) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 3);
+}
+
+.stagger-list > .stagger-item:nth-child(4) {
+  animation-delay: calc(var(--mk-stagger-delay, var(--motion-stagger-delay)) * 4);
+}
+
+@supports (animation-timeline: view()) {
+.view-reveal-demo {
+animation-name: motion-kit-slide-up;
+animation-timing-function: var(--mk-easing, var(--motion-ease, ease-out));
+animation-fill-mode: var(--mk-view-fill, backwards);
+animation-timeline: view();
+animation-range: var(--mk-view-range, var(--motion-view-range, entry 0% cover 30%));
+}
+@media (prefers-reduced-motion: reduce) {
+.view-reveal-demo {
+animation: none;
+}
+}
+}
+
+.fade-demo,
+.slide-demo {
+--mk-duration: 1600ms;
+animation-iteration-count: infinite;
+animation-direction: alternate;
+}
+.stagger-list > .stagger-item {
+--mk-duration: 1200ms;
+animation-iteration-count: infinite;
+animation-direction: alternate;
+}
+/* ==========================================
+13. RESPONSIVE LAYOUT
+========================================== */
+@media (max-width: 760px) {
+.site-header {
+min-height: 72px;
+}
+.documentation-content {
+padding-top: 72px;
+}
+.hero {
+padding-top: 105px;
+padding-bottom: 88px;
+}
+.preview,
+.get-started {
+padding-top: 58px;
+padding-bottom: 66px;
+}
+.preview-grid {
+grid-template-columns: 1fr;
+gap: 15px;
+}
+.site-footer {
+grid-template-columns: 1fr;
+gap: 18px;
+}
+.footer-links {
+justify-content: flex-start;
+}
+.footer-version {
+text-align: left;
+}
+}
+@media (max-width: 480px) {
+body {
+font-size: 15px;
+}
+.site-header,
+.hero,
+.preview,
+.get-started,
+.documentation-content,
+.site-footer {
+width: min(calc(100% - 32px), var(--content-width));
+}
+.site-brand {
+gap: 8px;
+}
+.site-brand img {
+width: 36px; height: 36px;
+}
+.site-brand .kit {
+font-size: 0.95rem;
+}
+.site-brand .version {
+padding: 2px 7px;
+font-size: 0.62rem;
+}
+.menu-toggle {
+width: 42px; height: 42px;
+}
+.hero-title {
+font-size: clamp(2.45rem, 12vw, 3.5rem);
+}
+.hero-actions {
+flex-direction: column;
+align-items: stretch;
+}
+.hero-actions .btn {
+width: 100%;
+}
+.getting-started-content {
+align-items: stretch;
+padding: 20px;
+}
+.getting-started-content .btn {
+width: 100%;
+}
+.preview-demo {
+min-height: 130px;
+}
+.code-block pre,
+.code-example pre {
+padding: 16px;
+font-size: 0.74rem;
+}
+.code-header {
+padding: 7px 9px;
+}
+.copy-code {
+min-height: 32px;
+padding: 5px 9px;
+font-size: 0.7rem;
+}
+.footer-brand {
+align-items: flex-start;
+}
+.footer-links {
+gap: 10px 14px;
+}
+.back-to-top {
+right: 14px;
+bottom: 14px;
+width: 42px; height: 42px;
+}
+}
+/* ==========================================
+14. REDUCED MOTION FOR THE WEBSITE UI
+Motion Kit already handles its own
+animations. This covers smooth scrolling.
+========================================== */
+@media (prefers-reduced-motion: reduce) {
+html {
+scroll-behavior: auto;
+}
+}

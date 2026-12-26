@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="kit.css">
+
+  <title>About | Motion Kit</title>
+</head>
+
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <main class="documentation-page" id="about">
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="site-brand">
+        <img class="motion" src="motion.png" alt="Motion Kit">
+        <span class="kit">Motion Kit</span>
+        <span class="version">v0.5.0</span>
+      </div>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navigation-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Navigation Drawer -->
+    <aside
+      class="navigation-drawer"
+      id="navigation-drawer"
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        class="close-menu"
+        aria-label="Close navigation"
+      ></button>
+
+      <nav aria-label="Main navigation" class="site-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="helpers.html">Helpers</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="customization.html">Customization</a></li>
+          <li><a href="about.html" aria-current="page">About</a></li>
+          <li>
+            <a
+              href="https://github.com/ebele-4a-reason/Motion-Kit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Visit on GitHub</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- About Content -->
+    <section class="documentation-content" id="about-content">
+
+      <p class="section-label">DOCUMENTATION / ABOUT</p>
+
+      <h1>About Motion Kit</h1>
+
+      <p>
+        Motion Kit v0.5.0 is an animation library built for
+        FSCSS, offering twelve reusable helpers for
+        time-based motion, hover states, staggered delays,
+        and scroll-driven effects.
+      </p>
+
+      <section id="design-principles">
+        <h2>Design Principles</h2>
+
+        <ul>
+          <li><strong>Compile-time first:</strong> Author in FSCSS and ship standard CSS through a single <code>kit.css</code> stylesheet.</li>
+          <li><strong>Progressive enhancement:</strong> Scroll-driven helpers degrade gracefully in browsers without timeline support.</li>
+          <li><strong>Accessible by default:</strong> Built-in reduced-motion guards respect user preferences without extra JavaScript.</li>
+        </ul>
+      </section>
+
+      <section id="repository">
+        <h2>Source &amp; Contributions</h2>
+
+        <p>
+          Explore releases, issues, and source files on
+          <a
+            href="https://github.com/ebele-4a-reason/Motion-Kit"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub</a>.
+        </p>
+      </section>
+
+    </section>
+
+  </main>
+    <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="motion.png" alt="Motion Kit">
+      <p>Motion Kit documentation</p>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="installation.html">Installation</a>
+      <a href="helpers.html">Helpers</a>
+      <a href="examples.html">Examples</a>
+      <a href="customization.html">Customization</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <p class="footer-credit">Built for FSCSS</p>
+    <p class="footer-version">v0.5.0</p>
+  </footer>
+
+
+  <script src="web.js" defer></script>
+</body>
+</html>

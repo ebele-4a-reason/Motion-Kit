@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="kit.css">
+
+  <title>Helpers | Motion Kit</title>
+</head>
+
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <main class="documentation-page" id="helpers">
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="site-brand">
+        <img class="motion" src="motion.png" alt="Motion Kit">
+        <span class="kit">Motion Kit</span>
+        <span class="version">v0.5.0</span>
+      </div>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="navigation-drawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <!-- Navigation Drawer -->
+    <aside
+      class="navigation-drawer"
+      id="navigation-drawer"
+      aria-hidden="true"
+    >
+      <button
+        type="button"
+        class="close-menu"
+        aria-label="Close navigation"
+      ></button>
+
+      <nav aria-label="Main navigation" class="site-navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="getting-started.html">Getting Started</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="helpers.html" aria-current="page">Helpers</a></li>
+          <li><a href="examples.html">Examples</a></li>
+          <li><a href="customization.html">Customization</a></li>
+          <li><a href="about.html">About</a></li>
+          <li>
+            <a
+              href="https://github.com/ebele-4a-reason/Motion-Kit"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Visit on GitHub</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Helpers Content -->
+    <section class="documentation-content" id="helpers-content">
+
+      <p class="section-label">DOCUMENTATION / HELPERS</p>
+
+      <h1>Motion Kit Helpers</h1>
+
+      <p>
+        Motion Kit provides twelve reusable helpers for
+        managing motion settings, creating animations,
+        adding hover effects, controlling animation delays
+        and responding to scroll position.
+      </p>
+
+      <p>
+        The helpers are written in FSCSS and compile to
+        plain CSS. Motion Kit does not require JavaScript
+        at runtime to power its animations.
+      </p>
+
+      <!-- Helper Overview -->
+      <section id="helper-overview">
+        <h2>Available Helpers</h2>
+
+        <nav aria-label="Helper navigation">
+          <ul>
+            <li><a href="#motion-root">Motion Root</a></li>
+            <li><a href="#fade-in">Fade In</a></li>
+            <li><a href="#fade-out">Fade Out</a></li>
+            <li><a href="#slide-up">Slide Up</a></li>
+            <li><a href="#slide-down">Slide Down</a></li>
+            <li><a href="#slide-left">Slide Left</a></li>
+            <li><a href="#slide-right">Slide Right</a></li>
+            <li><a href="#scale-in">Scale In</a></li>
+            <li><a href="#hover-lift">Hover Lift</a></li>
+            <li><a href="#stagger">Stagger</a></li>
+            <li><a href="#view-reveal">View Reveal</a></li>
+            <li><a href="#scroll-progress">Scroll Progress</a></li>
+          </ul>
+        </nav>
+      </section>
+
+
+      <!-- Motion Root -->
+      <section id="motion-root">
+        <h2>1. Motion Root</h2>
+
+        <p>
+          Motion Root provides shared motion settings
+          used by other Motion Kit helpers. These settings
+          are defined through CSS custom properties.
+        </p>
+
+        <p>
+          The default settings include animation duration,
+          easing, movement distance, stagger delay,
+          animation scale and scroll reveal range.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-motion-root()</code></pre>
+        </div>
+
+        <h3>Default Settings</h3>
+
+        <p>
+          Motion Root provides the following global values:
+        </p>
+
+        <ul>
+          <li><code>--motion-duration</code>: 400ms</li>
+          <li><code>--motion-ease</code>: cubic-bezier(0.22, 1, 0.36, 1)</li>
+          <li><code>--motion-distance</code>: 1.25rem</li>
+          <li><code>--motion-stagger-delay</code>: 80ms</li>
+          <li><code>--motion-scale</code>: 0.92</li>
+          <li><code>--motion-view-range</code>: entry 0% cover 30%</li>
+        </ul>
+
+        <p>
+          These values can be customized in your own
+          FSCSS file. See the Customization page for details.
+        </p>
+      </section>
+
+
+      <!-- Fade In -->
+      <section id="fade-in">
+        <h2>2. Fade In</h2>
+
+        <p>
+          Fade In introduces an element by gradually
+          changing its opacity from transparent to visible.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-fade-in(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-fade-in(.box)</code></pre>
+        </div>
+
+        <p>
+          Replace <code>.box</code> with the selector
+          of the element you want to animate.
+        </p>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          gradually becomes visible.
+        </p>
+      </section>
+
+
+      <!-- Fade Out -->
+      <section id="fade-out">
+        <h2>3. Fade Out</h2>
+
+        <p>
+          Fade Out animates an element from visible
+          to transparent. It can be used to create
+          disappearing effects.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-fade-out(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-fade-out(.box)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          fades out and remains hidden.
+        </p>
+
+        <p>
+          Fade Out starts when the page loads.
+          You can use <code>--mk-delay</code> to delay
+          the animation.
+        </p>
+
+        <p>
+          If you want to trigger the effect later,
+          apply the helper to a class such as
+          <code>.box.hide</code> and toggle that class
+          using JavaScript.
+        </p>
+      </section>
+
+
+      <!-- Slide Up -->
+      <section id="slide-up">
+        <h2>4. Slide Up</h2>
+
+        <p>
+          Slide Up makes an element appear while moving
+          upward from its initial position.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-up(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-up(.card)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          moves upward as it appears.
+        </p>
+
+        <p>
+          Its movement distance is controlled by
+          <code>--motion-distance</code>.
+        </p>
+      </section>
+
+
+      <!-- Slide Down -->
+      <section id="slide-down">
+        <h2>5. Slide Down</h2>
+
+        <p>
+          Slide Down introduces an element by moving
+          it downward into its visible position.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-down(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-down(.card)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          moves downward as it appears.
+        </p>
+      </section>
+
+
+      <!-- Slide Left -->
+      <section id="slide-left">
+        <h2>6. Slide Left</h2>
+
+        <p>
+          Slide Left introduces an element by moving
+          it horizontally from the right toward its
+          original position.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-left(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-left(.card)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          moves from the right into its original position.
+        </p>
+      </section>
+
+
+      <!-- Slide Right -->
+      <section id="slide-right">
+        <h2>7. Slide Right</h2>
+
+        <p>
+          Slide Right introduces an element by moving
+          it horizontally from the left toward its
+          original position.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-right(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-slide-right(.card)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          moves from the left into its original position.
+        </p>
+      </section>
+
+
+      <!-- Scale In -->
+      <section id="scale-in">
+        <h2>8. Scale In</h2>
+
+        <p>
+          Scale In introduces an element by gradually
+          increasing its size from a smaller scale
+          to its normal size.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-scale-in(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-scale-in(.card)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          smoothly grows into its normal size.
+        </p>
+
+        <p>
+          Its starting scale is controlled by
+          <code>--motion-scale</code>.
+        </p>
+      </section>
+
+
+      <!-- Hover Lift -->
+      <section id="hover-lift">
+        <h2>9. Hover Lift</h2>
+
+        <p>
+          Hover Lift adds an interactive transition
+          that moves an element slightly upward when
+          a user places their pointer over it.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-hover-lift(selector)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-hover-lift(.card)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          lifts slightly when hovered over.
+        </p>
+
+        <p>
+          You can customize its movement using
+          <code>--mk-lift</code>.
+        </p>
+
+        <p>
+          This helper is useful for cards, buttons
+          and other interactive interface elements.
+        </p>
+      </section>
+
+
+      <!-- Stagger -->
+      <section id="stagger">
+        <h2>10. Stagger</h2>
+
+        <p>
+          Stagger creates sequential animation delays
+          for selected child elements. Instead of
+          animating every element at the same time,
+          it gives each one a progressively longer delay.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-stagger(selector, n:8)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-fade-in(.items > .card)
+@xy-stagger(.items > .card, 4)</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The cards fade in
+          one after another instead of appearing
+          simultaneously.
+        </p>
+
+        <p>
+          Stagger only controls animation delays.
+          It does not create an animation by itself.
+          Pair it with an animation helper on the same selector.
+        </p>
+
+        <p>
+          Its default delay interval is controlled by
+          <code>--motion-stagger-delay</code>. You can
+          customize individual stagger delays using
+          <code>--mk-stagger-delay</code>.
+        </p>
+
+        <p>
+          Staggered elements should be placed inside
+          their own container. The first child waits
+          for one stagger delay interval before animating.
+        </p>
+      </section>
+
+
+      <!-- View Reveal -->
+      <section id="view-reveal">
+        <h2>11. View Reveal</h2>
+
+        <p>
+          View Reveal introduces an element as it enters
+          the visible area of the page. Unlike the
+          time-based animation helpers, it responds to
+          the element's scroll position.
+        </p>
+
+        <p>
+          It uses the CSS scroll-driven animation
+          timeline through <code>animation-timeline: view()</code>.
+          The animation progresses as the element moves
+          through the defined view range.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-view-reveal(selector, anim:motion-kit-slide-up)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@import((*) from motion-kit)
+
+@xy-view-reveal(.card)
+@xy-view-reveal(.photo, motion-kit-fade-in)</code></pre>
+        </div>
+
+        <p>
+          The first example uses the default
+          <code>motion-kit-slide-up</code> animation.
+          The second uses <code>motion-kit-fade-in</code>.
+        </p>
+
+        <p>
+          You can pass other existing Motion Kit keyframes
+          as the animation argument.
+        </p>
+
+        <p>
+          <strong>Result:</strong> The selected element
+          animates as it enters the viewport and reverses
+          as you scroll back up.
+        </p>
+
+        <h3>Important Notes</h3>
+
+        <ul>
+          <li>
+            View Reveal responds to scroll position rather
+            than a fixed animation timer.
+          </li>
+          <li>
+            Its global range is controlled by
+            <code>--motion-view-range</code>.
+          </li>
+          <li>
+            You can override the range for individual
+            elements using <code>--mk-view-range</code>.
+          </li>
+          <li>
+            Use <code>--mk-view-fill</code> to customize
+            the animation fill mode for an element.
+          </li>
+          <li>
+            Do not apply View Reveal and a time-based
+            animation helper such as <code>xy-slide-up</code>
+            to the same selector. Both control the animation
+            property, so one can override the other.
+          </li>
+        </ul>
+      </section>
+
+
+      <!-- Scroll Progress -->
+      <section id="scroll-progress">
+        <h2>12. Scroll Progress</h2>
+
+        <p>
+          Scroll Progress animates an element according
+          to the scroll position of a scroll container.
+          It is commonly used to create a page-reading
+          progress indicator.
+        </p>
+
+        <p>
+          The helper animates the progress element.
+          Its position, dimensions and visual appearance
+          are controlled by your own CSS.
+        </p>
+
+        <h3>Syntax</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-scroll-progress(selector, axis:block)</code></pre>
+        </div>
+
+        <h3>Example</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>FSCSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-fscss">@xy-scroll-progress(.progress-bar)</code></pre>
+        </div>
+
+        <h3>Styling the Progress Bar</h3>
+
+        <p>
+          The helper handles the scroll-based animation.
+          You decide how the progress bar looks and where
+          it appears on the screen.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>CSS</span>
+            <button type="button" class="copy-code">
+              Copy Code
+            </button>
+          </div>
+
+          <pre><code class="language-css">.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #A68A5B;
+}</code></pre>
+        </div>
+
+        <p>
+          <strong>Result:</strong> The progress bar
+          grows as the page is scrolled, showing how
+          much of the page has been covered.
+        </p>
+
+        <h3>Important Notes</h3>
+
+        <ul>
+          <li>
+            Use <code>position: fixed</code> when you want
+            the progress bar to remain visible on screen.
+          </li>
+          <li>
+            The helper controls the animation, not the
+            element's position or colour.
+          </li>
+          <li>
+            The default axis is <code>block</code>.
+          </li>
+          <li>
+            Unsupported browsers leave the progress bar
+            collapsed rather than running the scroll animation.
+          </li>
+        </ul>
+      </section>
+
+
+      <!-- Per-element Settings -->
+      <section id="element-settings">
+        <h2>Per-Element Settings</h2>
+
+        <p>
+          Motion Kit supports per-element custom properties.
+          These allow you to adjust animation settings for
+          selected elements without changing the global defaults.
+        </p>
+
+        <ul>
+          <li><code>--mk-duration</code>: animation duration.</li>
+          <li><code>--mk-easing</code>: animation easing.</li>
+          <li><code>--mk-delay</code>: animation delay.</li>
+          <li><code>--mk-lift</code>: Hover Lift movement.</li>
+          <li><code>--mk-stagger-delay</code>: Stagger delay interval.</li>
+          <li><code>--mk-view-range</code>: View Reveal range.</li>
+          <li><code>--mk-view-fill</code>: View Reveal animation fill mode.</li>
+        </ul>
+
+        <p>
+          These properties can be inherited by child
+          elements. They are intended to be customized
+          in your own stylesheet.
+        </p>
+
+        <p>
+          For global settings and customization examples,
+          visit the Customization page.
+        </p>
+      </section>
+
+
+      <!-- Scroll-driven Animation Notes -->
+      <section id="scroll-animation-notes">
+        <h2>Scroll-Driven Animation Notes</h2>
+
+        <p>
+          The scroll-driven helpers use modern CSS
+          scroll-driven animation features. They do not
+          rely on JavaScript scroll listeners or
+          IntersectionObserver to control their animations.
+        </p>
+
+        <h3>Reduced Motion</h3>
+
+        <p>
+          Motion Kit provides reduced-motion handling
+          for its scroll-driven helpers.
+        </p>
+
+        <ul>
+          <li>
+            View Reveal is disabled, allowing content
+            to appear normally.
+          </li>
+          <li>
+            Scroll Progress remains empty.
+          </li>
+        </ul>
+
+        <p>
+          Scroll-driven animations are not controlled
+          by animation duration in the same way as
+          time-based animations.
+        </p>
+
+        <h3>Browser Support</h3>
+
+        <p>
+          Browsers that do not support the required
+          scroll-driven animation features will display
+          content normally without the scroll-driven effects.
+        </p>
+      </section>
+
+
+      <!-- Next Steps -->
+      <section id="next-steps">
+        <h2>Explore More</h2>
+
+        <p>
+          Now that you know what each helper does,
+          explore practical examples of Motion Kit
+          in action.
+        </p>
+
+        <a href="examples.html">Explore Examples</a>
+      </section>
+
+    </section>
+
+  </main>
+    <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="motion.png" alt="Motion Kit">
+      <p>Motion Kit documentation</p>
+    </div>
+
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="getting-started.html">Getting Started</a>
+      <a href="installation.html">Installation</a>
+      <a href="helpers.html">Helpers</a>
+      <a href="examples.html">Examples</a>
+      <a href="customization.html">Customization</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <p class="footer-credit">Built for FSCSS</p>
+    <p class="footer-version">v0.5.0</p>
+  </footer>
+
+  <script src="web.js" defer></script>
+</body>
+</html>
